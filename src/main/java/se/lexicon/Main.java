@@ -10,6 +10,8 @@ public class Main {
     public static TaskFilter mediumPriority = (t) -> t.getPriority() == 3;     // normal task
     public static TaskFilter smallPriority = (t) -> t.getPriority() <= 2;      // small task
     public static TaskFilter completed = (t) -> t.isCompleted();      // already done
+    public static TaskAction markAsDone = (t) -> t.setCompleted(true);
+    public static TaskAction increasePriority = (t) -> t.setPriority(t.getPriority() + 1);
 
 
     void main(){
@@ -43,6 +45,11 @@ public class Main {
         System.out.println("Completed tasks:");
         System.out.println(findTasks(todos, completed));
 
+        System.out.println("---------------------------------");
+        System.out.println(findTasksAndUpdate(todos, highPriority, markAsDone));
+        System.out.println("---------------------------------");
+        System.out.println(findTasksAndUpdate(todos, mediumPriority, increasePriority));
+
 
 
     }
@@ -51,6 +58,18 @@ public class Main {
         List<Todo> filteredList = new ArrayList<>();
         for (Todo todo : todos) {
             if (filter.matches(todo)){
+                filteredList.add(todo);
+            }
+        }
+        return filteredList;
+    }
+
+
+    public static List<Todo> findTasksAndUpdate(List<Todo> todos, TaskFilter filter, TaskAction action){
+        List<Todo> filteredList = new ArrayList<>();
+        for (Todo todo : todos) {
+            if (filter.matches(todo)){
+                action.run(todo);
                 filteredList.add(todo);
             }
         }
